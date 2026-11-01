@@ -28,13 +28,15 @@ export async function POST(req: Request) {
   while (history.length && history[0].role !== "user") history.shift();
   if (!history.length || history[history.length - 1].role !== "user") return new Response("Nothing to answer", { status: 400 });
 
-  const quota = consume(wallet!);
+  // Vercel sets x-forwarded-for to the real client address; the first entry is the client.
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
+  const quota = await consume(wallet!, ip);
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
       const send = (e: ChatEvent) => controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
       if (!quota.ok) {
-        send({ type: "error", message: `Daily free limit reached (${quota.limit} messages). It resets at 00:00 UTC.` });
+        send({ type: "error", message: quota.message });
         send({ type: "done" });
         controller.close();
         return;

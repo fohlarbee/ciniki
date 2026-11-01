@@ -77,6 +77,9 @@ All configuration lives in `.env.local`. That file is ignored by git, so your ke
 | `JUPITER_API_KEY` | Yes | Swaps, lending, borrowing, recurring buys and price orders. |
 | `SOLANA_RPC_URL` | Recommended | Your mainnet RPC endpoint. |
 | `DAILY_FREE_MESSAGES` | No | AI messages per wallet per day. Defaults to 25. |
+| `DAILY_MESSAGES_PER_IP`, `MINUTE_MESSAGES_PER_IP` | No | AI messages per IP address per day and per minute. Default 20 and 5. |
+| `DAILY_MESSAGES_GLOBAL` | No | AI messages per day across the whole site, to cap API spend. Defaults to 200. |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Production | Upstash Redis, so limits are shared by every server instance. Added automatically by the Vercel Marketplace integration. |
 | `NEXT_PUBLIC_APP_NAME` | No | The name shown in the UI. Defaults to "Ciniki". |
 
 ---
@@ -144,7 +147,7 @@ styles/               Page-specific CSS (app and landing)
 
 This project is a working prototype. These gaps should be closed before a public launch:
 
-- **Rate limiting is in memory** and keyed by an unverified wallet address. Move it to a shared store such as Redis and add sign-in-with-wallet verification.
+- **Rate limiting trusts the wallet address the browser sends.** The per-IP and site-wide limits cover this for now; sign-in-with-wallet verification would close it.
 - **Add per-IP limits** on the chat endpoint, because each request costs AI tokens.
 - **Lending and borrowing flows** follow Jupiter's published schema but have not been fully tested with a funded wallet. Test with small amounts.
 

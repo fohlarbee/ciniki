@@ -16,3 +16,6 @@ next-env.d.ts
 .DS_Store
 .vercel
 *.log
+
+# brag launch-video renders
+brag-output*/
