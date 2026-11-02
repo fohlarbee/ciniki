@@ -6,9 +6,9 @@ import Icon from "../ui/Icon";
 import LaunchLink from "../ui/LaunchLink";
 
 const LINKS = [
-  { href: "#ask", label: "What you can ask" },
-  { href: "#ticket", label: "Security" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#ask", label: "What you can ask" },
+  { href: "/#ticket", label: "Security" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Nav({ name }: { name: string }) {
