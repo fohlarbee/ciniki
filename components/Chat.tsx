@@ -6,6 +6,8 @@ import WalletButton from "./WalletButton";
 import { useWalletStatus } from "./useWalletStatus";
 import type { ChatEvent, HistoryMsg, PendingAction } from "@/lib/types";
 import ActionCard from "./ActionCard";
+import FundTicket from "./FundTicket";
+import { ticketNumber } from "./Ticket";
 import Md from "./Md";
 import Icon, { type IconName } from "./ui/Icon";
 import { APP_NAME } from "./brand";
@@ -275,9 +277,13 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
                     ) : streaming && empty && !m.tools.some((t) => t.status === "running") ? (
                       <span className="thinking">Thinking</span>
                     ) : null}
-                    {m.actions.map((a) => (
-                      <ActionCard key={a.id} action={a} onResult={onResult} />
-                    ))}
+                    {m.actions.map((a) =>
+                      a.exec.mode === "fund" ? (
+                        <FundTicket key={a.id} number={ticketNumber(a.id)} address={a.lines.find((l) => l.k === "Your address")?.v} onRefresh={onChanged} printing />
+                      ) : (
+                        <ActionCard key={a.id} action={a} onResult={onResult} />
+                      )
+                    )}
                     {m.role === "assistant" && !streaming && (m.text || m.error) && (
                       <div className="bubble-tools">
                         {m.text && (

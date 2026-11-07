@@ -10,7 +10,9 @@ export type ActionExec =
       deposit: { inputMint: string; outputMint: string; amount: string; orderType: "dca" | "price"; orderSubType?: string };
       body: Record<string, unknown>;
     }
-  | { mode: "trigger-cancel"; orderId: string };
+  | { mode: "trigger-cancel"; orderId: string }
+  // Instructions for adding funds from outside the app. Nothing to sign.
+  | { mode: "fund" };
 
 export type PendingAction = {
   id: string;

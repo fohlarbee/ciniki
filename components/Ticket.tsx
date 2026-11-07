@@ -20,6 +20,8 @@ type Props = {
   notchBg?: string;
   printing?: boolean;
   footer?: React.ReactNode;
+  /** Extra content between the rows and the checks. */
+  children?: React.ReactNode;
   className?: string;
 };
 
@@ -41,7 +43,7 @@ export function ticketNumber(id: string) {
   return String(h % 10000).padStart(4, "0");
 }
 
-export default function Ticket({ kind, title, number, lines, checks = [], expiresAt, expiryLabel, notchBg, printing, footer, className = "" }: Props) {
+export default function Ticket({ kind, title, number, lines, checks = [], expiresAt, expiryLabel, notchBg, printing, footer, children, className = "" }: Props) {
   const left = useCountdown(expiresAt);
   return (
     <article className={`ticket${printing ? " printing" : ""} ${className}`} style={notchBg ? ({ "--notch-bg": notchBg } as React.CSSProperties) : undefined}>
@@ -59,6 +61,7 @@ export default function Ticket({ kind, title, number, lines, checks = [], expire
           </div>
         ))}
       </dl>
+      {children}
       {(checks.length > 0 || left !== null || expiryLabel) && (
         <ul className="ticket-checks">
           {checks.map((c, i) => (

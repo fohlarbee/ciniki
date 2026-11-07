@@ -45,6 +45,29 @@ const amountStr = z.union([z.string(), z.number()]).transform(String);
 
 export const tools: Tool[] = [
   {
+    name: "fund_wallet",
+    label: "Preparing deposit details",
+    description:
+      "Show the user how to add SOL or USDC to their connected wallet from outside the app: buy with card or bank inside their wallet app, or buy on a naira exchange and send to their address on Solana. Use for buying with cash, card or naira, depositing, topping up, or an empty wallet.",
+    input_schema: { type: "object", properties: {} },
+    run: async (_i, ctx) => {
+      ctx.emit({
+        id: randomUUID(),
+        kind: "fund",
+        title: "Add funds to your wallet",
+        lines: [
+          { k: "Network", v: "Solana" },
+          { k: "Your address", v: ctx.wallet },
+        ],
+        exec: { mode: "fund" },
+      });
+      return {
+        status: "shown",
+        note: "A card with the user's address, QR code and step-by-step options is on screen. Nothing to sign. Don't repeat the steps or the address.",
+      };
+    },
+  },
+  {
     name: "get_portfolio",
     label: "Reading wallet balances",
     description: "Get the connected wallet's SOL and SPL token balances with USD values.",

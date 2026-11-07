@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { cachedJwt, executeAction, fetchOrders } from "@/lib/client-exec";
 import Icon, { type IconName } from "./ui/Icon";
 import { useWalletStatus } from "./useWalletStatus";
+import FundTicket from "./FundTicket";
 
 type Tab = "portfolio" | "positions" | "orders";
 
@@ -58,6 +59,9 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
   const [orders, setOrders] = useState<any[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
+  // "Add funds" opens the deposit ticket directly, without a chat message.
+  const fundRef = useRef<HTMLDialogElement>(null);
+  const openFund = () => fundRef.current?.showModal();
   const [cancelling, setCancelling] = useState<string>();
   const [ordersLoading, setOrdersLoading] = useState(false);
 
@@ -207,6 +211,12 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
           </div>
         )}
         <div className="quick">
+          <button type="button" className="wide" onClick={openFund}>
+            <span>
+              <Icon name="wallet" size={18} />
+            </span>
+            Add funds
+          </button>
           {QUICK.map((q) => (
             <button key={q.label} type="button" onClick={() => onAsk(q.prompt)}>
               <span>
@@ -258,7 +268,10 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
           ))}
           {portfolio && !holdings.length && (
             <li className="desk-empty-state small">
-              <p>This wallet is empty. Fund it with SOL to get started.</p>
+              <p>This wallet is empty. Add SOL to pay network fees and get started.</p>
+              <button type="button" className="btn btn-primary btn-sm" onClick={openFund}>
+                Add funds
+              </button>
             </li>
           )}
         </ul>
@@ -397,6 +410,19 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
           )}
         </div>
       )}
+      <dialog
+        ref={fundRef}
+        className="fund-dialog"
+        aria-label="Add funds"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) fundRef.current?.close();
+        }}
+      >
+        <button type="button" className="btn btn-icon fund-close" aria-label="Close" onClick={() => fundRef.current?.close()}>
+          <Icon name="x" />
+        </button>
+        <FundTicket address={addr} onRefresh={() => { fundRef.current?.close(); load(); }} />
+      </dialog>
     </aside>
   );
 }
