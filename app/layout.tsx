@@ -3,12 +3,14 @@ import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 import { APP_NAME } from "@/components/brand";
 import ServiceWorker from "@/components/ServiceWorker";
+import { LEGAL } from "@/components/legal/company";
 
 const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
 
 const name = APP_NAME;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(LEGAL.site),
   title: `${name}: your AI agent for Solana DeFi`,
   description: "An AI agent for Solana DeFi. Swap, earn, borrow, stake and automate by asking, then approve every transaction in your own wallet.",
   applicationName: name,
