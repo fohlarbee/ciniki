@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F6F3">
+<title>Ciniki · Offline</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f6f3; color: #13212b; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; box-sizing: border-box; }
+  main { max-width: 380px; text-align: center; }
+  img { width: 56px; height: 56px; border-radius: 12px; }
+  h1 { font-size: 24px; margin: 18px 0 8px; }
+  p { color: #3e4c56; line-height: 1.5; margin: 0 0 20px; }
+  button { background: #13212b; color: #fff; border: 0; border-radius: 8px; padding: 12px 20px; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="">
+  <h1>You're offline</h1>
+  <p>Ciniki needs a connection to read live prices and prepare transactions. Reconnect and try again.</p>
+  <button onclick="location.reload()">Try again</button>
+</main>
+</body>
+</html>
