@@ -4,7 +4,7 @@ import Ticket from "@/components/Ticket";
 import AskList from "@/components/landing/AskList";
 import TicketAnatomy from "@/components/landing/TicketAnatomy";
 import LaunchLink from "@/components/ui/LaunchLink";
-import Support from "@/components/landing/Support";
+import Support, { SupportCopy } from "@/components/landing/Support";
 import { APP_NAME } from "@/components/brand";
 import "@/styles/landing.css";
 
@@ -137,19 +137,7 @@ export default function Landing() {
 
       <section className="section section-sheet" id="support">
         <div className="wrap support">
-          <div className="support-copy">
-            <h2>Help fund {name}</h2>
-            <p>
-              {name} is free to use and open source. Every message costs us AI credits, and the app runs on paid hosting and data services. If it has
-              helped you, a donation keeps it running and free for the next person.
-            </p>
-            <ul className="support-uses">
-              <li>AI credits for the assistant</li>
-              <li>Hosting, data and the domain</li>
-              <li>New features, like paying in naira</li>
-            </ul>
-            <p className="support-fine">Donations are gifts. They don&rsquo;t buy tokens, shares or rewards, and they can&rsquo;t be refunded.</p>
-          </div>
+          <SupportCopy />
           <Support />
         </div>
       </section>
@@ -168,7 +156,7 @@ export default function Landing() {
               <a href="#ask">What you can ask</a>
               <a href="#ticket">Security</a>
               <a href="#faq">FAQ</a>
-              <a href="#support">Support</a>
+              <a href="#support">Donate</a>
               <a href="https://github.com/fohlarbee/ciniki">GitHub</a>
               <a href="/privacy">Privacy</a>
               <a href="/terms">Terms</a>

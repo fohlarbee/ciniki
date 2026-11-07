@@ -5,6 +5,7 @@ import QRCode from "qrcode";
 import Icon from "../ui/Icon";
 import LaunchLink from "../ui/LaunchLink";
 import { APP_NAME } from "../brand";
+import "@/styles/support.css";
 
 // The project's donation wallet. Public by design: an address can only receive.
 export const DONATION_ADDRESS = process.env.NEXT_PUBLIC_DONATION_ADDRESS || "CcrwKDFwsmGCoh7KieS7ZUjXRNkLKUX5aKhbiA34QJqS";
@@ -20,7 +21,31 @@ function payUrl(token: Token, amount: number) {
   return `solana:${DONATION_ADDRESS}?${p.toString()}`;
 }
 
-export default function Support() {
+/** Why to donate and where the money goes. Used on the landing page and in the app's Donate dialog. */
+export function SupportCopy({ titleId }: { titleId?: string }) {
+  const name = APP_NAME;
+  return (
+    <div className="support-copy">
+      <h2 id={titleId}>Help fund {name}</h2>
+      <p>
+        {name} is free to use and open source. Every message costs us AI credits, and the app runs on paid hosting and data services. If it has helped
+        you, a donation keeps it running and free for the next person.
+      </p>
+      <ul className="support-uses">
+        <li>AI credits for the assistant</li>
+        <li>Hosting, data and the domain</li>
+        <li>New features, like paying in naira</li>
+      </ul>
+      <p className="support-fine">Donations are gifts. They don&rsquo;t buy tokens, shares or rewards, and they can&rsquo;t be refunded.</p>
+    </div>
+  );
+}
+
+/**
+ * The donation card. On the landing page "Send from your wallet" opens the app with the transfer queued;
+ * inside the app, pass onSend to queue it in the chat directly.
+ */
+export default function Support({ onSend }: { onSend?: (ask: string) => void }) {
   const [token, setToken] = useState<Token>("SOL");
   const [amount, setAmount] = useState<number>(PRESETS.SOL[1]);
   const [qr, setQr] = useState("");
@@ -75,9 +100,15 @@ export default function Support() {
           <small>Scan with Phantom, Solflare or Jupiter on your phone</small>
         </div>
         <div className="support-actions">
-          <LaunchLink className="btn btn-primary btn-lg" href={`/app?q=${encodeURIComponent(ask)}`}>
-            Send {amount} {token} from your wallet
-          </LaunchLink>
+          {onSend ? (
+            <button type="button" className="btn btn-primary btn-lg" onClick={() => onSend(ask)}>
+              Send {amount} {token} from your wallet
+            </button>
+          ) : (
+            <LaunchLink className="btn btn-primary btn-lg" href={`/app?q=${encodeURIComponent(ask)}`}>
+              Send {amount} {token} from your wallet
+            </LaunchLink>
+          )}
           <p className="support-or">or send any amount to</p>
           <code className="support-addr">{DONATION_ADDRESS}</code>
           <div className="support-links">

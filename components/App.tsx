@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import WalletButton from "./WalletButton";
+import DonateButton from "./DonateButton";
 import Chat from "./Chat";
 import Desk from "./Desk";
 import Icon from "./ui/Icon";
@@ -37,6 +38,12 @@ export default function App() {
           <span className="net-label">Solana mainnet</span>
         </Link>
         <div className="top-end">
+          <DonateButton
+            onAsk={(t) => {
+              setView("chat");
+              setAsk(t);
+            }}
+          />
           <WalletButton />
         </div>
       </header>
