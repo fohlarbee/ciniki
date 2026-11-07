@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/#ask", label: "What you can ask" },
   { href: "/#ticket", label: "Security" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/#support", label: "Support" },
 ];
 
 export default function Nav({ name }: { name: string }) {

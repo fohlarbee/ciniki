@@ -3,6 +3,6 @@ export const LEGAL = {
   company: "SOJMINES AND CO. LIMITED",
   country: "Nigeria",
   email: "sammyola246@gmail.com",
-  updated: "1 November 2026",
+  updated: "7 November 2026",
   year: 2026,
 };

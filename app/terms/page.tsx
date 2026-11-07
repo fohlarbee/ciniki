@@ -76,6 +76,12 @@ export default function TermsPage() {
         quote or checkout where available. If we introduce a fee, we will show it on the ticket before you approve.
       </p>
 
+      <h2>Donations</h2>
+      <p>
+        You can choose to support {name} by sending crypto to the project&rsquo;s public wallet. Donations are voluntary gifts to {LEGAL.company}. They don&rsquo;t
+        buy tokens, shares, rewards or any service, and because blockchain transfers are final, they can&rsquo;t be refunded.
+      </p>
+
       <h2>Usage limits</h2>
       <p>
         To keep the service available, we limit how many messages you can send per minute and per day. We can change these limits, or suspend access for anyone
