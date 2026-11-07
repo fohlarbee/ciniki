@@ -7,10 +7,10 @@ export type TicketCheck = { tone: "ok" | "warn" | "bad"; text: string };
 
 type Props = {
   kind: string;
-  title: string;
+  title: React.ReactNode;
   /** Short reference shown in the header, e.g. "0412". */
   number?: string;
-  lines: { k: string; v: string }[];
+  lines: { k: string; v: React.ReactNode }[];
   checks?: TicketCheck[];
   /** Epoch ms when the quote goes stale. Shows a live countdown. */
   expiresAt?: number;

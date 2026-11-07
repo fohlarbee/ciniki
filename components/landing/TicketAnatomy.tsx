@@ -9,7 +9,7 @@ const NOTES = [
 
 export default function TicketAnatomy() {
   return (
-    <div className="anatomy" data-reveal>
+    <div className="anatomy anatomy-spot" data-reveal>
       <ul className="notes notes-left">
         {NOTES.filter((n) => n.side === "left").map((n) => (
           <li key={n.row} className={`note note-${n.row}`}>

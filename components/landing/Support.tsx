@@ -34,7 +34,7 @@ export function SupportCopy({ titleId }: { titleId?: string }) {
       <ul className="support-uses">
         <li>AI credits for the assistant</li>
         <li>Hosting, data and the domain</li>
-        <li>New features, like paying in naira</li>
+        <li>New features, like buying and cashing out in your own currency</li>
       </ul>
       <p className="support-fine">Donations are gifts. They don&rsquo;t buy tokens, shares or rewards, and they can&rsquo;t be refunded.</p>
     </div>

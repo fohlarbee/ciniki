@@ -61,7 +61,50 @@
 .motion-ready .anatomy.is-in .note-verified::after { transition-delay: 0.65s; }
 .motion-ready .anatomy.is-in .note-sign::before { transition-delay: 0.8s; }
 
+/* 7. Coming soon tickets: they drift up and down out of step, tilting slightly, and settle while hovered. */
+.soon-float .ticket { animation: drift-a 7s ease-in-out infinite; transform-origin: 50% 60%; transition: box-shadow 0.3s; }
+.soon-float:nth-child(2) .ticket { animation-name: drift-b; animation-duration: 8s; animation-delay: -2s; }
+.soon-float .ticket:hover { animation-play-state: paused; }
+@keyframes drift-a { 0%, 100% { transform: translateY(0) rotate(-0.8deg); } 50% { transform: translateY(-16px) rotate(0.6deg); } }
+@keyframes drift-b { 0%, 100% { transform: translateY(-12px) rotate(0.9deg); } 50% { transform: translateY(6px) rotate(-0.5deg); } }
+
+/* Rotating currency: each new value slides up out of a blur. */
+.cycle { display: inline-flex; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; }
+.cycle-item { display: inline-block; animation: cycle-in 0.55s var(--glide) both; }
+@keyframes cycle-in { from { opacity: 0; transform: translateY(70%); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* 8. Ticket anatomy spotlight: once revealed, each note lights up in turn, its line thickens and turns green,
+   and the part of the ticket it describes is highlighted. One full round every 10 seconds. */
+.anatomy .note h3 { transition: color 0.3s; }
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .note { animation: note-nudge 10s ease-in-out infinite; }
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .note h3 { animation: note-h3 10s ease-in-out infinite; }
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .notes-left .note::after,
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .notes-right .note::before { animation: note-line 10s ease-in-out infinite; animation-delay: inherit; }
+.anatomy-spot .notes-right .note { --dir: -1; }
+.anatomy-spot .note-sim { animation-delay: 1.6s !important; }
+.anatomy-spot .note-expiry { animation-delay: 4.1s !important; }
+.anatomy-spot .note-verified { animation-delay: 6.6s !important; }
+.anatomy-spot .note-sign { animation-delay: 9.1s !important; }
+.anatomy-spot .note-sim h3 { animation-delay: 1.6s !important; }
+.anatomy-spot .note-expiry h3 { animation-delay: 4.1s !important; }
+.anatomy-spot .note-verified h3 { animation-delay: 6.6s !important; }
+.anatomy-spot .note-sign h3 { animation-delay: 9.1s !important; }
+@keyframes note-nudge { 0%, 26%, 100% { translate: 0 0; } 5%, 21% { translate: calc(var(--dir, 1) * 8px) 0; } }
+@keyframes note-h3 { 0%, 26%, 100% { color: var(--ink); } 5%, 21% { color: var(--green); } }
+@keyframes note-line { 0%, 26%, 100% { border-top-color: var(--ink); border-top-width: 1.5px; } 5%, 21% { border-top-color: var(--green); border-top-width: 3px; } }
+
+/* The matching ticket parts: simulation and token checks, the expiry clock, and the Approve button. */
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .ticket-checks li { border-radius: 6px; animation: row-glow 10s ease-in-out infinite; }
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .ticket-checks li:nth-child(1) { animation-delay: 1.6s; }
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .ticket-checks li:nth-child(2) { animation-delay: 6.6s; }
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .ticket-checks li.ticket-expiry { animation-delay: 4.1s; }
+:is(html:not(.motion-ready) .anatomy-spot, .anatomy-spot.is-in) .ticket-foot .btn-signal { animation: approve-glow 10s ease-in-out 9.1s infinite; }
+@keyframes row-glow { 0%, 26%, 100% { background: transparent; box-shadow: 0 0 0 0 transparent; } 5%, 21% { background: var(--green-tint); box-shadow: 0 0 0 5px var(--green-tint); } }
+@keyframes approve-glow { 0%, 26%, 100% { box-shadow: 0 0 0 0 transparent; } 5%, 21% { box-shadow: 0 0 0 5px var(--green-tint), 0 0 0 7px var(--green); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-title .w, .typed-ask span, .hero-demo .slot-window, .live-dot::after, .marquee-track { animation: none !important; }
+  .hero-title .w, .typed-ask span, .hero-demo .slot-window, .live-dot::after, .marquee-track, .soon-float .ticket, .cycle-item,
+  .anatomy-spot .note, .anatomy-spot .note h3, .anatomy-spot .note::before, .anatomy-spot .note::after,
+  .anatomy-spot .ticket-checks li, .anatomy-spot .ticket-foot .btn-signal { animation: none !important; }
   .marquee { overflow-x: auto; }
 }

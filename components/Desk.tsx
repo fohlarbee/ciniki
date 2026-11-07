@@ -219,7 +219,7 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
             </span>
             Add funds
           </button>
-          <button type="button" className="soon" disabled title="Cash out to your bank in naira. Coming soon.">
+          <button type="button" className="soon" disabled title="Cash out to your bank in naira, dollars, euros and more. Coming soon.">
             <span>
               <Icon name="send2" size={18} />
             </span>
