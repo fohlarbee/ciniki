@@ -10,6 +10,7 @@ import "@/styles/landing.css";
 import "@/styles/motion.css";
 import Motion from "@/components/landing/Motion";
 import PromptMarquee from "@/components/landing/PromptMarquee";
+import ComingSoon from "@/components/landing/ComingSoon";
 
 const name = APP_NAME;
 
@@ -131,6 +132,12 @@ export default function Landing() {
               <p>Your wallet signs. Nothing moves until you approve, and you can dismiss any ticket.</p>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <section className="section section-sheet" id="soon">
+        <div className="wrap">
+          <ComingSoon />
         </div>
       </section>
 

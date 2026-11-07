@@ -118,6 +118,10 @@
 .quick button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .quick button:hover { border-color: var(--ink-2); }
 .quick button.wide { grid-column: 1 / -1; }
+.quick button.soon { color: var(--muted); cursor: default; }
+.quick button.soon:hover { border-color: var(--line); }
+.quick button.soon > span { color: var(--muted); }
+.quick button.soon em { font-style: normal; font-size: 11px; font-weight: 650; color: var(--green); background: var(--green-tint); border-radius: 999px; padding: 1px 7px; }
 .quick button > span { display: inline-flex; color: var(--green); }
 .quick button svg { width: 16px; height: 16px; }
 

@@ -54,6 +54,7 @@ export default function FundTicket({ address, number, onRefresh, printing }: { a
       checks={[
         { tone: "warn", text: "Only send on the Solana network. Coins sent on another network can be lost." },
         { tone: "ok", text: `Funds go straight to your wallet. ${APP_NAME} never holds them.` },
+        { tone: "ok", text: `Coming soon: pay with naira and cash out to your bank, right here in ${APP_NAME}.` },
       ]}
       printing={printing}
       className="fund-ticket"

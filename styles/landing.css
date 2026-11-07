@@ -181,3 +181,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 .hero-support a:hover { color: var(--green); }
 .support { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
 @media (max-width: 960px) { .support { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Coming soon: naira on-ramp and off-ramp */
+.soon { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 56px; align-items: center; }
+.soon-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 650; color: var(--green); background: var(--green-tint); border-radius: 999px; padding: 4px 10px; }
+.soon-copy h2 { margin-top: 14px; }
+.soon-copy p { color: var(--ink-2); font-size: 18px; margin: 16px 0 0; max-width: 48ch; }
+.soon-copy .soon-fine { font-size: 14px; color: var(--muted); }
+.soon-tickets { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.soon-tickets .ticket { max-width: none; }
+.soon-tickets > :nth-child(2) { margin-top: 36px; }
+.soon-tickets .ticket-foot { justify-content: flex-start; }
+@media (max-width: 960px) { .soon { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 640px) { .soon-tickets { grid-template-columns: 1fr; } .soon-tickets > :nth-child(2) { margin-top: 0; } }
