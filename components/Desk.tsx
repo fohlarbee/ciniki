@@ -78,7 +78,9 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
       setPortfolio(p);
       setPositions(pos.error ? undefined : pos);
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Could not load wallet data");
+      // The raw RPC error is long and technical; keep it in the console and show a plain message.
+      console.error("[desk] wallet data failed to load:", e);
+      setErr("Couldn't load the latest balances. The Solana network may be busy, so try again in a moment.");
     } finally {
       setLoading(false);
     }
@@ -240,9 +242,13 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
       </div>
 
       {err && (
-        <p className="desk-err">
-          <Icon name="alert" size={14} /> {err}
-        </p>
+        <div className="desk-err" role="alert">
+          <Icon name="alert" size={14} />
+          <span>{err}</span>
+          <button type="button" onClick={() => (tab === "orders" ? loadOrders() : load())}>
+            Try again
+          </button>
+        </div>
       )}
 
       {tab === "portfolio" && (
@@ -261,7 +267,7 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
                 </span>
                 <span className="row-end">
                   <b className="mono">{money(h.usdValue)}</b>
-                  {h.usdPrice !== undefined && <small className="mono">{money(h.usdPrice)}</small>}
+                  {h.usdPrice !== undefined && <small className="mono">{money(h.usdPrice)} each</small>}
                 </span>
               </button>
             </li>
