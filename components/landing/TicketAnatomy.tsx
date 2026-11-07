@@ -4,12 +4,12 @@ const NOTES = [
   { side: "left", row: "sim", title: "Simulated before you sign", body: "Every transaction runs against the chain first. A failed simulation shows up here in red." },
   { side: "left", row: "verified", title: "Verified tokens only", body: "Symbols resolve to verified tokens. Look-alikes with copied names are refused." },
   { side: "right", row: "expiry", title: "Quotes expire", body: "Swap quotes go stale after about a minute, so you never sign an old price." },
-  { side: "right", row: "sign", title: "Only your wallet signs", body: "Your keys stay in Phantom or Solflare. Dismiss the ticket and nothing is sent." },
+  { side: "right", row: "sign", title: "Only your wallet signs", body: "Your keys stay in your own wallet. Dismiss the ticket and nothing is sent." },
 ];
 
 export default function TicketAnatomy() {
   return (
-    <div className="anatomy">
+    <div className="anatomy" data-reveal>
       <ul className="notes notes-left">
         {NOTES.filter((n) => n.side === "left").map((n) => (
           <li key={n.row} className={`note note-${n.row}`}>

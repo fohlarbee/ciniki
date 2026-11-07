@@ -207,7 +207,7 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
               <p>{APP_NAME} reads your balances to prepare tickets. You still approve every transaction in your wallet.</p>
             )}
             <WalletButton />
-            <p className="welcome-fine">Phantom and Solflare are supported. {APP_NAME} never holds your keys.</p>
+            <p className="welcome-fine">Phantom, Solflare, Jupiter, Backpack and other Solana wallets work. {APP_NAME} never holds your keys.</p>
           </div>
         </div>
       </section>

@@ -74,7 +74,7 @@ export default function PrivacyPage() {
           information.
         </li>
         <li>
-          <strong>Your wallet app</strong>, such as Phantom or Solflare, handles signing under its own privacy policy.
+          <strong>Your wallet app</strong>, such as Phantom, Solflare or Jupiter, handles signing under its own privacy policy.
         </li>
       </ul>
       <p>Some of these providers process data outside your country, including in the United States and the European Union.</p>

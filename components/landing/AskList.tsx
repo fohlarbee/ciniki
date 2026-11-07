@@ -10,7 +10,7 @@ export default function AskList() {
   const ex = EXAMPLES.find((e) => e.id === id) ?? EXAMPLES[0];
   return (
     <div className="ask-grid">
-      <ul className="ask-list" role="list">
+      <ul className="ask-list" role="list" data-reveal data-stagger>
         {EXAMPLES.map((e) => (
           <li key={e.id}>
             <button type="button" aria-pressed={e.id === id} className={e.id === id ? "on" : ""} onClick={() => setId(e.id)}>
@@ -20,7 +20,7 @@ export default function AskList() {
           </li>
         ))}
       </ul>
-      <div className="ask-ticket">
+      <div className="ask-ticket" data-reveal>
         <Ticket
           key={ex.id}
           kind={ex.kind}

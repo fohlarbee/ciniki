@@ -7,12 +7,15 @@ import LaunchLink from "@/components/ui/LaunchLink";
 import Support, { SupportCopy } from "@/components/landing/Support";
 import { APP_NAME } from "@/components/brand";
 import "@/styles/landing.css";
+import "@/styles/motion.css";
+import Motion from "@/components/landing/Motion";
+import PromptMarquee from "@/components/landing/PromptMarquee";
 
 const name = APP_NAME;
 
 const FAQ = [
   { q: `Does ${name} ever hold my funds?`, a: `No. ${name} prepares transactions and shows them as tickets. You sign each one in your own wallet, and the server never sees your private key.` },
-  { q: "Which wallets work?", a: "Phantom and Solflare. Install either browser extension, open the app and connect." },
+  { q: "Which wallets work?", a: "Most Solana wallets. On a computer, any browser extension that supports the Solana Wallet Standard connects, including Phantom, Solflare, Jupiter, Backpack, OKX, Bitget and Coinbase Wallet. On a phone, open the app inside your wallet's built-in browser, or connect with Mobile Wallet Adapter on Android." },
   { q: "What if I change my mind?", a: "Dismiss the ticket and nothing is sent. Recurring buys and price orders can be cancelled from the Orders tab, and escrowed funds come back to you." },
   { q: "Why do some tickets expire?", a: "Swap prices move. A quote is only good for about a minute, so an expired ticket asks you to request a fresh one instead of letting you sign an old price." },
   { q: "Does it cost anything?", a: "Asking is free up to a daily message limit. Transactions you approve pay normal Solana network fees, plus any fee shown on the ticket." },
@@ -27,15 +30,23 @@ export default function Landing() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1 className="hero-title">
-              <span>Say what you want.</span>
-              <span>Sign what you see.</span>
+            <h1 className="hero-title" aria-label="Say what you want. Sign what you see.">
+              <span>
+                <span className="w" style={{ ["--i" as any]: 0 }}>Say</span> <span className="w" style={{ ["--i" as any]: 1 }}>what</span> <span className="w" style={{ ["--i" as any]: 2 }}>you</span> <span className="w" style={{ ["--i" as any]: 3 }}>want.</span>
+              </span>
+              <span>
+                <span className="w" style={{ ["--i" as any]: 4 }}>Sign</span> <span className="w" style={{ ["--i" as any]: 5 }}>what</span> <span className="w" style={{ ["--i" as any]: 6 }}>you</span> <span className="w" style={{ ["--i" as any]: 7 }}>see.</span>
+              </span>
             </h1>
             <p className="hero-sub">
-              {name} is a chat for Solana DeFi. Ask for a swap, a stake or a recurring buy. It prepares the transaction as a ticket you can read, and nothing moves until you approve it in your own wallet.
+              {name} is an AI agent for Solana DeFi. Ask for a swap, a stake, a loan or a recurring buy, and it does the legwork: finds the best route, checks the token and simulates the trade. You get a ticket you can read, and nothing moves until you approve it in your own wallet.
             </p>
             <HeroPrompt />
-            <p className="hero-note">Works with Phantom and Solflare. {name} never holds your keys.</p>
+            <p className="hero-live">
+              <span className="live-dot" aria-hidden="true" />
+              Live on Solana mainnet
+            </p>
+            <p className="hero-note">Works with Phantom, Solflare, Jupiter, Backpack and other Solana wallets. {name} never holds your keys.</p>
             <p className="hero-support">
               {name} is free and open source. <a href="#support">Help fund the project</a>
             </p>
@@ -81,9 +92,11 @@ export default function Landing() {
         </div>
       </section>
 
+      <PromptMarquee />
+
       <section className="section" id="ask">
         <div className="wrap">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2>Ask for it in plain words</h2>
             <p>Trades, deposits, loans, staking, recurring buys and token checks. Pick a request to see the ticket it produces.</p>
           </div>
@@ -93,7 +106,7 @@ export default function Landing() {
 
       <section className="section section-sheet" id="ticket">
         <div className="wrap">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2>Every ticket shows what you are signing</h2>
             <p>The ticket is the whole point. Read it, and approve only if it matches what you asked for.</p>
           </div>
@@ -103,8 +116,8 @@ export default function Landing() {
 
       <section className="section" id="how">
         <div className="wrap how">
-          <h2>How it works</h2>
-          <ol className="how-steps">
+          <h2 data-reveal>How it works</h2>
+          <ol className="how-steps" data-reveal data-stagger>
             <li>
               <h3>Ask</h3>
               <p>Type what you want, the way you would say it.</p>
@@ -123,8 +136,8 @@ export default function Landing() {
 
       <section className="section" id="faq">
         <div className="wrap faq-wrap">
-          <h2>Questions</h2>
-          <div className="faq">
+          <h2 data-reveal>Questions</h2>
+          <div className="faq" data-reveal data-stagger>
             {FAQ.map((f) => (
               <details key={f.q}>
                 <summary>{f.q}</summary>
@@ -137,14 +150,18 @@ export default function Landing() {
 
       <section className="section section-sheet" id="support">
         <div className="wrap support">
-          <SupportCopy />
-          <Support />
+          <div data-reveal>
+            <SupportCopy />
+          </div>
+          <div data-reveal="tilt">
+            <Support />
+          </div>
         </div>
       </section>
 
       <footer className="l-foot">
         <div className="wrap">
-          <div className="foot-cta">
+          <div className="foot-cta" data-reveal>
             <h2>Start with a small trade.</h2>
             <LaunchLink className="btn btn-primary btn-lg">Open {name}</LaunchLink>
           </div>
@@ -164,6 +181,7 @@ export default function Landing() {
           </div>
         </div>
       </footer>
+      <Motion />
     </div>
   );
 }

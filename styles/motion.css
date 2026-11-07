@@ -1,0 +1,67 @@
+/* Landing page motion. Every effect here is decoration: content is readable without it,
+   and prefers-reduced-motion turns it all off. */
+
+:root { --spring: cubic-bezier(0.34, 1.4, 0.64, 1); --glide: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* 1. Headline: each word rises out of a blur, one after another. CSS only, so it plays before JS loads. */
+.hero-title .w { display: inline-block; animation: word-in 0.75s var(--glide) both; animation-delay: calc(0.08s + var(--i, 0) * 0.07s); }
+@keyframes word-in { from { opacity: 0; transform: translateY(0.38em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+/* 2. Hero demo: once the ticket has printed it sways gently from the slot, and the request bubble floats. */
+.hero-demo .slot-window { transform-origin: 50% 0; animation: sway 7s ease-in-out 2.4s infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(0.7deg) translateY(3px); } 70% { transform: rotate(-0.5deg) translateY(1px); } }
+.typed-ask span { animation: type 0.9s steps(18, end) 0.2s both, float 5s ease-in-out 1.4s infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* 3. Live indicator with a ring that ripples outward. */
+.hero-live { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; font-size: 14px; font-weight: 600; color: var(--green); }
+.live-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--green); animation: pulse-ring 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) infinite; }
+@keyframes pulse-ring { from { opacity: 0.6; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+.hero-live + .hero-note { margin-top: 6px; }
+
+/* 4. Prompt strip under the hero. Two identical rows slide left forever; hovering pauses it. */
+.marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--sheet); overflow: hidden; padding: 14px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+.marquee-row { display: flex; gap: 10px; margin: 0; padding: 0 5px; list-style: none; }
+.marquee-row a { display: inline-block; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 15px; font-weight: 550; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+.marquee-row a:hover { border-color: var(--ink); background: var(--sheet); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* 5. Scroll reveals. Hidden only after Motion.tsx has run (html.motion-ready). */
+.motion-ready [data-reveal] { opacity: 0; transform: translateY(28px); filter: blur(6px);
+  transition: opacity 0.7s var(--glide), transform 0.9s var(--spring), filter 0.7s var(--glide); }
+.motion-ready [data-reveal="tilt"] { transform: translateY(36px) rotate(-3deg) scale(0.97); transform-origin: 30% 100%; }
+.motion-ready [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+
+/* Staggered groups: the container stays put and its children arrive one by one. */
+.motion-ready [data-stagger] { opacity: 1; transform: none; filter: none; }
+.motion-ready [data-stagger] > * { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--glide), transform 0.8s var(--spring); transition-delay: calc(var(--i, 0) * 70ms); }
+.motion-ready [data-stagger].is-in > * { opacity: 1; transform: none; }
+
+/* 6. Ticket anatomy: the leader lines draw out from the ticket, then each note pops in. */
+.motion-ready .anatomy { opacity: 1; transform: none; filter: none; }
+.motion-ready .anatomy .anatomy-ticket { opacity: 0; transform: translateY(24px) scale(0.98); transition: opacity 0.6s var(--glide), transform 0.8s var(--spring); }
+.motion-ready .anatomy .note { opacity: 0; transform: scale(0.94); transition: opacity 0.5s var(--glide), transform 0.6s var(--spring); }
+.motion-ready .anatomy .notes-left .note::after, .motion-ready .anatomy .notes-right .note::before { transform: scaleX(0); transition: transform 0.45s var(--glide); }
+.motion-ready .anatomy .notes-left .note::after { transform-origin: 100% 50%; }
+.motion-ready .anatomy .notes-right .note::before { transform-origin: 0 50%; }
+.motion-ready .anatomy.is-in .anatomy-ticket { opacity: 1; transform: none; }
+.motion-ready .anatomy.is-in .note { opacity: 1; transform: none; }
+.motion-ready .anatomy.is-in .notes-left .note::after, .motion-ready .anatomy.is-in .notes-right .note::before { transform: scaleX(1); }
+/* Order: ticket, then lines, then notes, alternating sides. */
+.motion-ready .anatomy.is-in .note-sim { transition-delay: 0.55s; }
+.motion-ready .anatomy.is-in .note-expiry { transition-delay: 0.7s; }
+.motion-ready .anatomy.is-in .note-verified { transition-delay: 0.85s; }
+.motion-ready .anatomy.is-in .note-sign { transition-delay: 1s; }
+.motion-ready .anatomy.is-in .note-sim::after { transition-delay: 0.35s; }
+.motion-ready .anatomy.is-in .note-expiry::before { transition-delay: 0.5s; }
+.motion-ready .anatomy.is-in .note-verified::after { transition-delay: 0.65s; }
+.motion-ready .anatomy.is-in .note-sign::before { transition-delay: 0.8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .w, .typed-ask span, .hero-demo .slot-window, .live-dot::after, .marquee-track { animation: none !important; }
+  .marquee { overflow-x: auto; }
+}
