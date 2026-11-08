@@ -102,8 +102,23 @@
 @keyframes row-glow { 0%, 26%, 100% { background: transparent; box-shadow: 0 0 0 0 transparent; } 5%, 21% { background: var(--green-tint); box-shadow: 0 0 0 5px var(--green-tint); } }
 @keyframes approve-glow { 0%, 26%, 100% { box-shadow: 0 0 0 0 transparent; } 5%, 21% { box-shadow: 0 0 0 5px var(--green-tint), 0 0 0 7px var(--green); } }
 
+/* 9. "Ask for it" list: a highlighter glides from request to request, down the list and back up,
+   with a thin line that fills until the next ticket prints. The ticket on the right floats. */
+.ask-list { position: relative; }
+.ask-list > li:not(.ask-bar) { position: relative; z-index: 1; }
+.ask-list:has(.ask-bar) button.on { background: transparent; }
+.ask-list > li.ask-bar { position: absolute; top: 0; left: 0; right: 0; z-index: 0; pointer-events: none; border-radius: 8px; background: var(--sheet);
+  box-shadow: 0 1px 0 rgba(19, 33, 43, 0.05), 0 10px 24px -16px rgba(19, 33, 43, 0.35);
+  opacity: 1 !important; transition: transform 0.6s var(--spring), height 0.4s var(--glide) !important; transition-delay: 0s !important; }
+.ask-list > li.ask-bar::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--green); }
+.ask-progress { position: absolute; left: 16px; right: 16px; bottom: 8px; height: 2px; border-radius: 2px; background: var(--green); opacity: 0.55;
+  transform-origin: 0 50%; animation: ask-fill linear forwards; }
+@keyframes ask-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ask-list button { transition: color 0.3s; }
+.ask-float { animation: drift-a 7s ease-in-out infinite; transform-origin: 50% 40%; }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-title .w, .typed-ask span, .hero-demo .slot-window, .live-dot::after, .marquee-track, .soon-float .ticket, .cycle-item,
+  .hero-title .w, .typed-ask span, .hero-demo .slot-window, .live-dot::after, .marquee-track, .soon-float .ticket, .cycle-item, .ask-float, .ask-progress,
   .anatomy-spot .note, .anatomy-spot .note h3, .anatomy-spot .note::before, .anatomy-spot .note::after,
   .anatomy-spot .ticket-checks li, .anatomy-spot .ticket-foot .btn-signal { animation: none !important; }
   .marquee { overflow-x: auto; }
