@@ -118,10 +118,6 @@
 .quick button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
 .quick button:hover { border-color: var(--ink-2); }
 .quick button.wide { grid-column: 1 / -1; }
-.quick button.soon { color: var(--muted); cursor: default; }
-.quick button.soon:hover { border-color: var(--line); }
-.quick button.soon > span { color: var(--muted); }
-.quick button.soon em { font-style: normal; font-size: 11px; font-weight: 650; color: var(--green); background: var(--green-tint); border-radius: 999px; padding: 1px 7px; }
 .quick button > span { display: inline-flex; color: var(--green); }
 .quick button svg { width: 16px; height: 16px; }
 
@@ -212,3 +208,12 @@ button.tok-row:hover .row-main b { text-decoration: underline; text-underline-of
 .fund-close { position: absolute; top: 10px; right: 10px; z-index: 1; background: var(--sheet); }
 .fund-dialog .ticket-head { padding-right: 56px; }
 .desk-empty-state.small .btn { margin-top: 10px; }
+
+.fund-tabs { flex-wrap: wrap; column-gap: 18px; }
+.fund-tabs button { display: inline-flex; align-items: center; gap: 6px; }
+.fund-soon-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-tint); }
+.fund-soon { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.fund-soon p { margin: 0 0 8px; }
+.fund-soon b { color: var(--ink); font-weight: 650; }
+.fund-soon ul { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 6px; }
+.fund-soon-note { font-size: 13px; color: var(--muted); }

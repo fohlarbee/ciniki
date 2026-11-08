@@ -213,17 +213,11 @@ export default function Desk({ refreshKey, onAsk }: { refreshKey: number; onAsk:
           </div>
         )}
         <div className="quick">
-          <button type="button" onClick={openFund}>
+          <button type="button" className="wide" onClick={openFund}>
             <span>
               <Icon name="wallet" size={18} />
             </span>
             Add funds
-          </button>
-          <button type="button" className="soon" disabled title="Cash out to your bank in naira, dollars, euros and more. Coming soon.">
-            <span>
-              <Icon name="send2" size={18} />
-            </span>
-            Cash out <em>Soon</em>
           </button>
           {QUICK.map((q) => (
             <button key={q.label} type="button" onClick={() => onAsk(q.prompt)}>

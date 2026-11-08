@@ -7,7 +7,7 @@ import Ticket from "./Ticket";
 import Icon from "./ui/Icon";
 import { APP_NAME } from "./brand";
 
-type Route = "wallet" | "naira";
+type Route = "wallet" | "naira" | "soon";
 
 /**
  * How to get SOL or USDC into the connected wallet from outside the app.
@@ -54,7 +54,6 @@ export default function FundTicket({ address, number, onRefresh, printing }: { a
       checks={[
         { tone: "warn", text: "Only send on the Solana network. Coins sent on another network can be lost." },
         { tone: "ok", text: `Funds go straight to your wallet. ${APP_NAME} never holds them.` },
-        { tone: "ok", text: `Coming soon: pay in naira, dollars, euros and more, and cash out to your bank, right here in ${APP_NAME}.` },
       ]}
       printing={printing}
       className="fund-ticket"
@@ -88,10 +87,26 @@ export default function FundTicket({ address, number, onRefresh, printing }: { a
             Card or bank
           </button>
           <button type="button" role="tab" aria-selected={route === "naira"} className={route === "naira" ? "on" : ""} onClick={() => setRoute("naira")}>
-            Naira bank transfer
+            Naira transfer
+          </button>
+          <button type="button" role="tab" aria-selected={route === "soon"} className={route === "soon" ? "on" : ""} onClick={() => setRoute("soon")}>
+            <span className="fund-soon-dot" aria-hidden="true" />
+            Coming soon
           </button>
         </div>
-        {route === "wallet" ? (
+        {route === "soon" ? (
+          <div className="fund-soon">
+            <p>
+              <b>Cash in and cash out without leaving {APP_NAME}.</b>
+            </p>
+            <ul>
+              <li>Buy SOL or USDC by bank transfer or card in naira, dollars, euros, pounds and more.</li>
+              <li>Cash out to your own bank account.</li>
+              <li>Same tickets, same rule: nothing moves until you approve it in your wallet.</li>
+            </ul>
+            <p className="fund-soon-note">Until then, use the Card or bank and Naira transfer tabs.</p>
+          </div>
+        ) : route === "wallet" ? (
           <ol className="fund-steps">
             <li>
               Open <b>{walletName}</b> and select <b>Buy</b>.
