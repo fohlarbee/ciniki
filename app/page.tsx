@@ -182,7 +182,7 @@ export default function Landing() {
               <a href="#faq">FAQ</a>
               <a href="#support">Donate</a>
               <a href="mailto:hello@useciniki.com">Contact</a>
-              <a href="https://github.com/fohlarbee/ciniki">GitHub</a>
+              {/* Hidden for now: <a href="https://github.com/fohlarbee/ciniki">GitHub</a> */}
               <a href="/privacy">Privacy</a>
               <a href="/terms">Terms</a>
             </nav>
