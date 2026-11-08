@@ -1,0 +1,1 @@
+Ciniki: Say what you want. Sign what you see. Your AI agent for Solana DeFi, with a sample swap ticket.
