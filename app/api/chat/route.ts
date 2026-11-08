@@ -30,7 +30,10 @@ export async function POST(req: Request) {
 
   // Vercel sets x-forwarded-for to the real client address; the first entry is the client.
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
-  const quota = await consume(wallet!, ip);
+  // A long-lived device id, so the daily allowance also follows the browser, not only the IP and wallet.
+  const cookieId = /(?:^|;\s*)cid=([A-Za-z0-9-]{20,64})/.exec(req.headers.get("cookie") ?? "")?.[1];
+  const device = cookieId ?? crypto.randomUUID();
+  const quota = await consume({ wallet: wallet!, ip, device });
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
@@ -51,5 +54,10 @@ export async function POST(req: Request) {
       controller.close();
     },
   });
-  return new Response(stream, { headers: { "Content-Type": "text/event-stream", "Cache-Control": "no-store, no-transform", Connection: "keep-alive" } });
+  const headers = new Headers({ "Content-Type": "text/event-stream", "Cache-Control": "no-store, no-transform", Connection: "keep-alive" });
+  if (!cookieId) {
+    const secure = process.env.NODE_ENV === "production" ? "; Secure" : "";
+    headers.append("Set-Cookie", `cid=${device}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${secure}`);
+  }
+  return new Response(stream, { headers });
 }

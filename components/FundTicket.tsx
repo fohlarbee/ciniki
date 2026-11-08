@@ -87,7 +87,7 @@ export default function FundTicket({ address, number, onRefresh, printing }: { a
             Card or bank
           </button>
           <button type="button" role="tab" aria-selected={route === "naira"} className={route === "naira" ? "on" : ""} onClick={() => setRoute("naira")}>
-            Naira transfer
+            Naira
           </button>
           <button type="button" role="tab" aria-selected={route === "soon"} className={route === "soon" ? "on" : ""} onClick={() => setRoute("soon")}>
             <span className="fund-soon-dot" aria-hidden="true" />
@@ -104,7 +104,7 @@ export default function FundTicket({ address, number, onRefresh, printing }: { a
               <li>Cash out to your own bank account.</li>
               <li>Same tickets, same rule: nothing moves until you approve it in your wallet.</li>
             </ul>
-            <p className="fund-soon-note">Until then, use the Card or bank and Naira transfer tabs.</p>
+            <p className="fund-soon-note">Until then, use the Card or bank and Naira tabs.</p>
           </div>
         ) : route === "wallet" ? (
           <ol className="fund-steps">
