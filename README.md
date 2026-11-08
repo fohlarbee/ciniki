@@ -94,3 +94,7 @@ Ciniki is free to use, and every message costs AI credits. If it has helped you,
 - Privacy, legal and security: [info@useciniki.com](mailto:info@useciniki.com)
 
 See the [privacy policy](https://useciniki.com/privacy) and [terms of service](https://useciniki.com/terms).
+
+## License
+
+[MIT](LICENSE) © 2026 SOJMINES AND CO. LIMITED
