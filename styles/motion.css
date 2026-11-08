@@ -116,6 +116,11 @@
 @keyframes ask-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .ask-list button { transition: color 0.3s; }
 .ask-float { animation: drift-a 7s ease-in-out infinite; transform-origin: 50% 40%; }
+/* On phones the rows lose their side padding; give it back so text clears the highlighter's green edge. */
+@media (max-width: 640px) {
+  .ask-list button { padding: 14px 16px 14px 20px; }
+  .ask-progress { left: 20px; right: 16px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-title .w, .typed-ask span, .hero-demo .slot-window, .live-dot::after, .marquee-track, .soon-float .ticket, .cycle-item, .ask-float, .ask-progress,
