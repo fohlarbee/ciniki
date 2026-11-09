@@ -5,6 +5,6 @@ export const LEGAL = {
   email: "info@useciniki.com",
   contact: "hello@useciniki.com",
   site: "https://useciniki.com",
-  updated: "8 November 2026",
+  updated: "9 November 2026",
   year: 2026,
 };

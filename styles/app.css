@@ -83,6 +83,8 @@
 
 /* Composer */
 .composer-wrap { padding: 8px 24px calc(14px + env(safe-area-inset-bottom)); max-width: 740px; width: 100%; margin: 0 auto; }
+.guest-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; margin-bottom: 8px; padding: 8px 8px 8px 14px; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; color: var(--ink-2); }
+.guest-bar strong { color: var(--ink); font-weight: 650; }
 .composer { display: flex; align-items: flex-end; gap: 8px; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 6px 6px 6px 14px; transition: border-color 0.15s, box-shadow 0.15s; }
 .composer:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-tint); }
 .composer textarea { flex: 1; resize: none; background: transparent; border: 0; color: var(--ink); font: inherit; font-size: 16px; padding: 8px 0; min-height: 40px; max-height: 180px; line-height: 1.45; }
@@ -167,6 +169,8 @@ button.tok-row:hover .row-main b { text-decoration: underline; text-underline-of
   .starter-groups { grid-template-columns: 1fr; }
 }
 @media (max-width: 880px) {
+  .guest-bar { padding: 7px 12px; font-size: 13px; }
+  .guest-bar .wallet-btn { display: none; }
   .top { padding: 10px 16px; }
   .net-label { display: none; }
   .view-switch { display: flex; gap: 22px; padding: 0 16px; border-bottom: 1px solid var(--line); }

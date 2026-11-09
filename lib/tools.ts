@@ -677,5 +677,8 @@ export const tools: Tool[] = [
 ];
 
 export const toolDefs = tools.map(({ name, description, input_schema }) => ({ name, description, input_schema }));
+// Tools that need no wallet: a guest who hasn't connected one can use only these.
+export const GUEST_TOOLS = new Set(["get_prices", "analyze_token", "find_yields", "list_borrow_vaults"]);
+export const guestToolDefs = toolDefs.filter((t) => GUEST_TOOLS.has(t.name));
 export const toolMap = new Map(tools.map((t) => [t.name, t]));
 export { tokensByMint };

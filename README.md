@@ -66,6 +66,8 @@ Beside the chat, a wallet panel shows balances, open positions and active orders
 
 ## Wallets
 
+You don't need a wallet to try Ciniki: ask about prices, token safety or yields straight away. A wallet is needed only to see your balances or approve a transaction.
+
 Any Solana wallet that supports the Wallet Standard connects, including Phantom, Solflare, Jupiter, Backpack, OKX, Bitget and Coinbase Wallet. On Android, Mobile Wallet Adapter works too. On a phone you can also open Ciniki inside your wallet's built-in browser.
 
 Ciniki is a progressive web app, so you can install it from your browser and open it like a native app.

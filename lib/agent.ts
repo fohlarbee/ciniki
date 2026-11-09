@@ -1,14 +1,16 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { ChatEvent, HistoryMsg } from "./types";
-import { toolDefs, toolMap } from "./tools";
+import { GUEST_TOOLS, guestToolDefs, toolDefs, toolMap } from "./tools";
 
 const MODEL = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 const MAX_STEPS = 8;
 
-export function systemPrompt(wallet: string) {
+const GUEST = `No wallet is connected: the user is trying the app as a guest. You can look up prices, research tokens, compare yields and list borrow markets. You can't see balances or prepare any transaction until they connect a wallet with the wallet button at the top right. If they ask for an action, their balances or how to add funds, say briefly what you would do and ask them to connect a wallet to continue. Never ask them to type their address.`;
+
+export function systemPrompt(wallet: string | null) {
   return `You are the assistant inside a Solana-only DeFi app. You turn plain-language requests into on-chain actions the user approves in their own wallet.
 
-Connected wallet: ${wallet}
+${wallet ? `Connected wallet: ${wallet}` : GUEST}
 Network: Solana mainnet. You cannot use any other chain. If asked to bridge or use another chain, explain this app is Solana-only and suggest funding the wallet through an exchange or a bridge UI they trust.
 Adding funds: the app can't take card or bank payments itself. fund_wallet shows a card with the user's address, a QR code and two routes: the Buy button inside their own wallet (card, Apple Pay, bank), or a naira exchange then sending to their address on the Solana network. Use it when the user wants to buy with cash, card or naira, deposit, top up, or when the wallet is empty or too low for fees. After calling it, add at most one short sentence; the card has the steps.
 Coming soon (not available yet): buying crypto with cash inside the app in naira, dollars, euros, pounds and other currencies, and cashing out to a bank account (off-ramp). If asked, say it's coming soon. For cashing out today, suggest sending USDC to an exchange they trust that supports their currency and withdrawing to their bank there.
@@ -24,14 +26,15 @@ How you work:
 }
 
 export async function runAgent(opts: {
-  wallet: string;
+  wallet: string | null;
   history: HistoryMsg[];
   send: (e: ChatEvent) => void;
   signal?: AbortSignal;
 }) {
   const client = new Anthropic();
   const messages: Anthropic.MessageParam[] = opts.history.map((m) => ({ role: m.role, content: m.content }));
-  const ctx = { wallet: opts.wallet, emit: (action: any) => opts.send({ type: "action", action }) };
+  const guest = !opts.wallet;
+  const ctx = { wallet: opts.wallet ?? "", emit: (action: any) => opts.send({ type: "action", action }) };
 
   for (let step = 0; step < MAX_STEPS; step++) {
     const stream = client.messages.stream(
@@ -39,7 +42,7 @@ export async function runAgent(opts: {
         model: MODEL,
         max_tokens: 2048,
         system: systemPrompt(opts.wallet),
-        tools: toolDefs as Anthropic.Tool[],
+        tools: (guest ? guestToolDefs : toolDefs) as Anthropic.Tool[],
         messages,
       },
       { signal: opts.signal }
@@ -53,7 +56,7 @@ export async function runAgent(opts: {
     const results: Anthropic.ToolResultBlockParam[] = [];
     for (const block of final.content) {
       if (block.type !== "tool_use") continue;
-      const tool = toolMap.get(block.name);
+      const tool = guest && !GUEST_TOOLS.has(block.name) ? undefined : toolMap.get(block.name);
       if (!tool) {
         results.push({ type: "tool_result", tool_use_id: block.id, content: `Unknown tool ${block.name}`, is_error: true });
         continue;

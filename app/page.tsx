@@ -11,11 +11,13 @@ import "@/styles/motion.css";
 import Motion from "@/components/landing/Motion";
 import PromptMarquee from "@/components/landing/PromptMarquee";
 import ComingSoon from "@/components/landing/ComingSoon";
+import TrackVisit from "@/components/TrackVisit";
 
 const name = APP_NAME;
 
 const FAQ = [
   { q: `Does ${name} ever hold my funds?`, a: `No. ${name} prepares transactions and shows them as tickets. You sign each one in your own wallet, and the server never sees your private key.` },
+  { q: "Do I need a wallet to try it?", a: `No. Ask about prices, token safety or yields without connecting anything. You only need a Solana wallet to see your balances or approve a transaction.` },
   { q: "Which wallets work?", a: "Most Solana wallets. On a computer, any browser extension that supports the Solana Wallet Standard connects, including Phantom, Solflare, Jupiter, Backpack, OKX, Bitget and Coinbase Wallet. On a phone, open the app inside your wallet's built-in browser, or connect with Mobile Wallet Adapter on Android." },
   { q: "What if I change my mind?", a: "Dismiss the ticket and nothing is sent. Recurring buys and price orders can be cancelled from the Orders tab, and escrowed funds come back to you." },
   { q: "Why do some tickets expire?", a: "Swap prices move. A quote is only good for about a minute, so an expired ticket asks you to request a fresh one instead of letting you sign an old price." },
@@ -26,6 +28,7 @@ const FAQ = [
 export default function Landing() {
   return (
     <div className="landing">
+      <TrackVisit event="visit" />
       <Nav name={name} />
 
       <section className="hero">
@@ -47,7 +50,7 @@ export default function Landing() {
               <span className="live-dot" aria-hidden="true" />
               Live on Solana mainnet
             </p>
-            <p className="hero-note">Works with Phantom, Solflare, Jupiter, Backpack and other Solana wallets. {name} never holds your keys.</p>
+            <p className="hero-note">No wallet needed to ask. Connect Phantom, Solflare, Jupiter, Backpack or another Solana wallet when you want to act. {name} never holds your keys.</p>
             <p className="hero-support">
               {name} is free and open source. <a href="#support">Help fund the project</a>
             </p>

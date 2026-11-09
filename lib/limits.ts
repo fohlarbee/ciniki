@@ -1,5 +1,5 @@
 import { Ratelimit } from "@upstash/ratelimit";
-import { Redis } from "@upstash/redis";
+import { isProd, ns, redis } from "./redis";
 
 // AI message limits. Each person gets one daily allowance, counted three ways at once:
 // by IP address, by wallet and by a device cookie. A message is allowed only while all three
@@ -15,13 +15,6 @@ const LIMITS = {
 
 export type Quota = { ok: true; remaining: number } | { ok: false; message: string };
 export type Who = { wallet: string; ip: string; device: string };
-
-const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const redis = url && token ? new Redis({ url, token }) : null;
-const isProd = process.env.NODE_ENV === "production";
-// Keep local development counts apart from production's.
-const ns = process.env.VERCEL_ENV || (isProd ? "production" : "development");
 
 // Daily windows are fixed so they reset at 00:00 UTC; the burst window slides.
 const make = (limiter: ReturnType<typeof Ratelimit.fixedWindow>, name: string) =>

@@ -11,6 +11,7 @@ import { ticketNumber } from "./Ticket";
 import Md from "./Md";
 import Icon, { type IconName } from "./ui/Icon";
 import { APP_NAME } from "./brand";
+import { track, trackOnce } from "@/lib/track";
 
 type ToolEv = { name: string; label: string; status: "running" | "done" | "error" };
 type Msg = { id: string; role: "user" | "assistant"; text: string; tools: ToolEv[]; actions: PendingAction[]; hidden?: boolean; error?: boolean };
@@ -22,12 +23,32 @@ const STARTERS: { group: string; icon: IconName; items: string[] }[] = [
   { group: "Automate", icon: "clock", items: ["Buy $200 of SOL with USDC every week for 8 weeks", "Sell half my SOL if it goes above $300, stop loss at $150"] },
 ];
 
+// Without a wallet the agent can only look things up, so guests get questions rather than actions.
+const GUEST_STARTERS: { group: string; icon: IconName; items: string[] }[] = [
+  { group: "Research", icon: "search", items: ["Is BONK safe to buy?", "What's the price of SOL and JUP right now?"] },
+  { group: "Earn", icon: "earn", items: ["What are the best stablecoin yields on Solana right now?", "Where can I earn the most on my SOL?"] },
+];
+
 const uid = () => Math.random().toString(36).slice(2);
 
-export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: () => void; pendingAsk: string | null; clearAsk: () => void }) {
+export default function Chat({
+  onChanged,
+  pendingAsk,
+  clearAsk,
+  draft,
+  clearDraft,
+}: {
+  onChanged: () => void;
+  pendingAsk: string | null;
+  clearAsk: () => void;
+  draft: string | null;
+  clearDraft: () => void;
+}) {
   const { publicKey } = useWallet();
   const status = useWalletStatus();
   const wallet = publicKey?.toBase58();
+  const guest = status === "disconnected";
+  const canSend = !!wallet || guest;
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -59,9 +80,11 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
     ta.style.height = `${Math.min(ta.scrollHeight, 180)}px`;
   }, [input]);
 
-  // A different wallet is a different session.
+  // A different wallet is a different session. Connecting after chatting as a guest keeps the conversation.
+  const prevWallet = useRef(wallet);
   useEffect(() => {
-    setMsgs([]);
+    if (prevWallet.current && prevWallet.current !== wallet) setMsgs([]);
+    prevWallet.current = wallet;
   }, [wallet]);
 
   const toHistory = (list: Msg[]): HistoryMsg[] =>
@@ -74,7 +97,8 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
 
   const send = useCallback(
     async (text: string, opts?: { hiddenUser?: boolean }) => {
-      if (!wallet || busy || !text.trim()) return;
+      if (!canSend || busy || !text.trim()) return;
+      if (!opts?.hiddenUser) trackOnce("first_message");
       const userMsg: Msg = { id: uid(), role: "user", text: text.trim(), tools: [], actions: [], hidden: opts?.hiddenUser };
       const botId = uid();
       const base = [...msgsRef.current, userMsg];
@@ -89,7 +113,7 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ wallet, messages: toHistory(base) }),
+          body: JSON.stringify({ wallet: wallet ?? null, messages: toHistory(base) }),
           signal: ac.signal,
         });
         if (!res.ok || !res.body) throw new Error((await res.text()) || `Request failed (${res.status})`);
@@ -128,15 +152,26 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [wallet, busy]
+    [wallet, canSend, busy]
   );
 
   useEffect(() => {
-    if (pendingAsk && wallet && !busy) {
+    if (pendingAsk && canSend && !busy) {
       send(pendingAsk);
       clearAsk();
     }
-  }, [pendingAsk, wallet, busy, send, clearAsk]);
+  }, [pendingAsk, canSend, busy, send, clearAsk]);
+
+  // A prompt from a link (?q=) answers straight away for a guest, who can't be shown a transaction.
+  // With a wallet connected it only fills the composer, so a shared link can never prepare a transaction unasked.
+  useEffect(() => {
+    if (!draft || status === "restoring" || busy) return;
+    if (wallet) {
+      setInput(draft);
+      taRef.current?.focus();
+    } else send(draft);
+    clearDraft();
+  }, [draft, status, wallet, busy, send, clearDraft]);
 
   const onResult = useCallback(
     (a: PendingAction, o: { ok: true; signature?: string; id?: string } | { ok: false; rejected: boolean; message: string }) => {
@@ -147,7 +182,10 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
           : `[wallet event] "${a.title}" failed: ${o.message.slice(0, 200)}`;
       // Record silently so the assistant has context on the next turn.
       setMsgs((cur) => [...cur, { id: uid(), role: "user", text: note, tools: [], actions: [], hidden: true }]);
-      if (o.ok) onChanged();
+      if (o.ok) {
+        track("signed");
+        onChanged();
+      }
     },
     [onChanged]
   );
@@ -165,6 +203,31 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
     setMsgs(next);
     setAtBottom(true);
     send(text);
+  };
+
+  // Shares the question that led to a reply as a link that asks Ciniki the same thing.
+  const questionFor = (m: Msg) => {
+    const list = msgsRef.current;
+    let i = list.findIndex((x) => x.id === m.id) - 1;
+    while (i >= 0 && (list[i].role !== "user" || list[i].hidden)) i--;
+    return i >= 0 ? list[i].text.slice(0, 300) : null;
+  };
+
+  const share = async (m: Msg) => {
+    const q = questionFor(m);
+    if (!q) return;
+    const url = `${window.location.origin}/app?q=${encodeURIComponent(q)}`;
+    const text = `I asked ${APP_NAME}, an AI agent for Solana: "${q}"`;
+    track("share");
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: APP_NAME, text, url });
+      } catch {
+        /* closed the share sheet */
+      }
+      return;
+    }
+    window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
   };
 
   const copy = async (m: Msg) => {
@@ -192,28 +255,6 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
     );
   }
 
-  if (status === "disconnected") {
-    return (
-      <section className="chat">
-        <div className="welcome">
-          <div className="welcome-card">
-            <h1>Connect a wallet to start</h1>
-            {pendingAsk ? (
-              <>
-                <p>Your request is ready. It sends as soon as your wallet connects.</p>
-                <p className="queued">“{pendingAsk}”</p>
-              </>
-            ) : (
-              <p>{APP_NAME} reads your balances to prepare tickets. You still approve every transaction in your wallet.</p>
-            )}
-            <WalletButton />
-            <p className="welcome-fine">Phantom, Solflare, Jupiter, Backpack and other Solana wallets work. {APP_NAME} never holds your keys.</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   const visible = msgs.filter((m) => !m.hidden);
   const lastId = visible[visible.length - 1]?.id;
 
@@ -223,10 +264,14 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
         <div className="thread">
           {visible.length === 0 ? (
             <div className="starters">
-              <h2>What do you want to do?</h2>
-              <p>Pick a request or type your own. You will see a ticket before anything is sent.</p>
+              <h2>{guest ? "Try it, no wallet needed" : "What do you want to do?"}</h2>
+              <p>
+                {guest
+                  ? "Ask about prices, token safety or yields. Connect a wallet when you want to swap, stake or see your balances."
+                  : "Pick a request or type your own. You will see a ticket before anything is sent."}
+              </p>
               <div className="starter-groups">
-                {STARTERS.map((s) => (
+                {(guest ? GUEST_STARTERS : STARTERS).map((s) => (
                   <div key={s.group} className="starter-group">
                     <h3>
                       <Icon name={s.icon} size={16} />
@@ -292,6 +337,11 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
                             {copied === m.id ? "Copied" : "Copy"}
                           </button>
                         )}
+                        {m.text && !m.error && (
+                          <button type="button" onClick={() => share(m)} aria-label="Share this question">
+                            <Icon name="share" size={14} /> Share
+                          </button>
+                        )}
                         {m.error && (
                           <button type="button" onClick={() => retry(m.id)} disabled={busy}>
                             <Icon name="retry" size={14} /> Retry
@@ -322,6 +372,14 @@ export default function Chat({ onChanged, pendingAsk, clearAsk }: { onChanged: (
       )}
 
       <div className="composer-wrap">
+        {guest && (
+          <div className="guest-bar">
+            <span>
+              <strong>Guest mode.</strong> Connect a wallet to swap, stake or see your balances.
+            </span>
+            <WalletButton />
+          </div>
+        )}
         <form
           className={`composer${busy ? " busy" : ""}`}
           onSubmit={(e) => {

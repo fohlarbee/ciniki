@@ -40,8 +40,15 @@ export default function PrivacyPage() {
         </li>
       </ul>
       <p>
-        We do not ask for your name, email address, phone number or ID to use {name}. We do not use advertising or analytics trackers, and we do not sell or
-        rent any information.
+        We do not ask for your name, email address, phone number or ID to use {name}. We do not use advertising trackers, and we do not sell or rent any
+        information.
+      </p>
+
+      <h2>Usage statistics</h2>
+      <p>
+        To learn which parts of {name} people use, we count anonymous events, such as a page being opened, a first message being sent or a ticket being
+        approved. These counts are daily totals with no wallet address, IP address or cookie attached. We also use Vercel Web Analytics, which records page
+        views, the referring website and your country without cookies and without identifying you.
       </p>
 
       <h2>Buying crypto with cash</h2>
@@ -54,14 +61,14 @@ export default function PrivacyPage() {
       <h2>Who else processes information</h2>
       <ul>
         <li>
-          <strong>Vercel</strong> hosts the app and keeps request logs.
+          <strong>Vercel</strong> hosts the app, keeps request logs and provides cookie-free page-view statistics.
         </li>
         <li>
           <strong>Anthropic</strong> runs the AI model that reads your messages and writes replies. Under its commercial API terms, it does not use these
           messages to train its models.
         </li>
         <li>
-          <strong>Upstash</strong> stores the temporary message-limit counters.
+          <strong>Upstash</strong> stores the temporary message-limit counters and the anonymous daily usage counts.
         </li>
         <li>
           <strong>Jupiter</strong> provides prices, swap routes, lending and orders. It receives your wallet address and the transactions you ask to prepare.
@@ -82,7 +89,8 @@ export default function PrivacyPage() {
       <h2>Storage in your browser</h2>
       <p>
         The app stores a small amount of information in your own browser: which wallet you last connected, so it can reconnect, and a short-lived sign-in token
-        for Jupiter orders, which is cleared when you close the tab. We don&rsquo;t use cookies for tracking.
+        for Jupiter orders, which is cleared when you close the tab. It also notes which usage events that tab has already counted, so each is
+        counted once, and clears this when you close the tab. We don&rsquo;t use cookies for tracking.
       </p>
 
       <h2>Why we use this information</h2>

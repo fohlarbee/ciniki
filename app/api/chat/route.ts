@@ -1,6 +1,7 @@
 import { PublicKey } from "@solana/web3.js";
 import { runAgent } from "@/lib/agent";
 import { consume } from "@/lib/limits";
+import { recordEvent } from "@/lib/stats";
 import type { ChatEvent, HistoryMsg } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -13,11 +14,15 @@ export async function POST(req: Request) {
   } catch {
     return new Response("Bad request", { status: 400 });
   }
-  const { wallet, messages } = body;
-  try {
-    new PublicKey(wallet ?? "");
-  } catch {
-    return new Response("Connect a wallet first", { status: 400 });
+  const { messages } = body;
+  // No wallet means a guest: the agent answers questions but can't read balances or prepare transactions.
+  const wallet = body.wallet || null;
+  if (wallet) {
+    try {
+      new PublicKey(wallet);
+    } catch {
+      return new Response("That wallet address isn't valid", { status: 400 });
+    }
   }
   if (!process.env.ANTHROPIC_API_KEY) return new Response("ANTHROPIC_API_KEY is not set on the server", { status: 500 });
 
@@ -33,11 +38,15 @@ export async function POST(req: Request) {
   // A long-lived device id, so the daily allowance also follows the browser, not only the IP and wallet.
   const cookieId = /(?:^|;\s*)cid=([A-Za-z0-9-]{20,64})/.exec(req.headers.get("cookie") ?? "")?.[1];
   const device = cookieId ?? crypto.randomUUID();
-  const quota = await consume({ wallet: wallet!, ip, device });
+  // A guest's allowance is keyed by their device in place of a wallet; IP and device still apply.
+  const quota = await consume({ wallet: wallet ?? `guest:${device}`, ip, device });
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
-      const send = (e: ChatEvent) => controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
+      const send = (e: ChatEvent) => {
+        if (e.type === "action") void recordEvent("ticket");
+        controller.enqueue(enc.encode(`data: ${JSON.stringify(e)}\n\n`));
+      };
       if (!quota.ok) {
         send({ type: "error", message: quota.message });
         send({ type: "done" });
@@ -45,8 +54,9 @@ export async function POST(req: Request) {
         return;
       }
       send({ type: "limit", remaining: quota.remaining });
+      void recordEvent(wallet ? "message_wallet" : "message_guest");
       try {
-        await runAgent({ wallet: wallet!, history, send, signal: req.signal });
+        await runAgent({ wallet, history, send, signal: req.signal });
       } catch (e) {
         send({ type: "error", message: e instanceof Error ? e.message : "Something went wrong" });
       }

@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import Icon from "../ui/Icon";
 import { APP_NAME } from "../brand";
 
-const EXAMPLES = ["Swap 1 SOL to USDC", "Stake 2 SOL with JitoSOL", "Buy $50 of SOL every week"];
+const EXAMPLES = ["Is BONK safe to buy?", "Best stablecoin yields right now", "Swap 1 SOL to USDC"];
 
 /** A real prompt box: submitting opens the app with the request queued. */
 export default function HeroPrompt() {
