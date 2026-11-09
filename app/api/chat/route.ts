@@ -38,8 +38,7 @@ export async function POST(req: Request) {
   // A long-lived device id, so the daily allowance also follows the browser, not only the IP and wallet.
   const cookieId = /(?:^|;\s*)cid=([A-Za-z0-9-]{20,64})/.exec(req.headers.get("cookie") ?? "")?.[1];
   const device = cookieId ?? crypto.randomUUID();
-  // A guest's allowance is keyed by their device in place of a wallet; IP and device still apply.
-  const quota = await consume({ wallet: wallet ?? `guest:${device}`, ip, device });
+  const quota = await consume({ wallet, ip, device });
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
