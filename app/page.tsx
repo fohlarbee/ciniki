@@ -31,7 +31,7 @@ const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", name, alternateName: "useciniki.com", url: `${LEGAL.site}/` },
-    { "@type": "Organization", name, url: `${LEGAL.site}/`, logo: `${LEGAL.site}/icons/icon-512.png`, email: LEGAL.contact, legalName: LEGAL.company },
+    { "@type": "Organization", name, url: `${LEGAL.site}/`, logo: `${LEGAL.site}/icons/icon-512.png`, email: LEGAL.contact },
     {
       "@type": "SoftwareApplication",
       name,
@@ -40,7 +40,6 @@ const STRUCTURED_DATA = {
       applicationCategory: "FinanceApplication",
       operatingSystem: "Web browser",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      publisher: { "@type": "Organization", name: LEGAL.company },
     },
     {
       "@type": "FAQPage",

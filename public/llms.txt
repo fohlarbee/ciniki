@@ -1,6 +1,6 @@
 # Ciniki
 
-> Ciniki is an AI agent for Solana DeFi, made by SOJMINES AND CO. LIMITED in Nigeria. You ask for what you want in plain words, Ciniki prepares the transaction and shows it as a readable ticket, and nothing moves until you approve it in your own wallet. Ciniki never holds your funds or keys.
+> Ciniki is an AI agent for Solana DeFi. You ask for what you want in plain words, Ciniki prepares the transaction and shows it as a readable ticket, and nothing moves until you approve it in your own wallet. Ciniki never holds your funds or keys.
 
 Ciniki runs on Solana mainnet at https://useciniki.com. It is free to use within a daily message limit.
 
