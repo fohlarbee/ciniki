@@ -16,7 +16,16 @@ export const metadata: Metadata = {
   description: "An AI agent for Solana DeFi. Swap, earn, borrow, stake and automate by asking, then approve every transaction in your own wallet.",
   applicationName: name,
   appleWebApp: { capable: true, title: name, statusBarStyle: "default" },
-  icons: { icon: "/icon.svg", apple: "/icons/apple-touch-icon.png" },
+  // Search engines pick the site icon from these; Google needs a square PNG or ICO that's a multiple of 48px.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 export const viewport: Viewport = { themeColor: "#F4F6F3", width: "device-width", initialScale: 1, viewportFit: "cover" };
 

@@ -12,6 +12,7 @@ import Motion from "@/components/landing/Motion";
 import PromptMarquee from "@/components/landing/PromptMarquee";
 import ComingSoon from "@/components/landing/ComingSoon";
 import TrackVisit from "@/components/TrackVisit";
+import { LEGAL } from "@/components/legal/company";
 
 const name = APP_NAME;
 
@@ -25,9 +26,19 @@ const FAQ = [
   { q: "Is this financial advice?", a: `No. ${name} explains options and prepares transactions. Every decision is yours. Start with small amounts.` },
 ];
 
+// Tells search engines the site's name and logo, so results show "Ciniki" with its icon.
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name, alternateName: "useciniki.com", url: `${LEGAL.site}/` },
+    { "@type": "Organization", name, url: `${LEGAL.site}/`, logo: `${LEGAL.site}/icons/icon-512.png`, email: LEGAL.contact, legalName: LEGAL.company },
+  ],
+};
+
 export default function Landing() {
   return (
     <div className="landing">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
       <TrackVisit event="visit" />
       <Nav name={name} />
 
