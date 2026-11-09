@@ -32,6 +32,20 @@ const STRUCTURED_DATA = {
   "@graph": [
     { "@type": "WebSite", name, alternateName: "useciniki.com", url: `${LEGAL.site}/` },
     { "@type": "Organization", name, url: `${LEGAL.site}/`, logo: `${LEGAL.site}/icons/icon-512.png`, email: LEGAL.contact, legalName: LEGAL.company },
+    {
+      "@type": "SoftwareApplication",
+      name,
+      url: `${LEGAL.site}/app`,
+      description: `${name} is an AI agent for Solana DeFi. Ask for a swap, stake, loan or recurring buy in plain words, read the ticket it prepares, and approve it in your own wallet. No wallet is needed to ask questions.`,
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Web browser",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@type": "Organization", name: LEGAL.company },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
   ],
 };
 
