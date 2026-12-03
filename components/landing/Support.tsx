@@ -28,14 +28,9 @@ export function SupportCopy({ titleId }: { titleId?: string }) {
     <div className="support-copy">
       <h2 id={titleId}>Help fund {name}</h2>
       <p>
-        {name} is free and open source, but every message costs us AI credits and hosting. If it helped you, a donation keeps it free for the next person.
+        Every message costs us AI credits and hosting. A donation keeps {name} free for everyone.
       </p>
-      <ul className="support-uses">
-        <li>AI credits</li>
-        <li>Hosting and data</li>
-        <li>New features, like cash in and cash out</li>
-      </ul>
-      <p className="support-fine">Donations are gifts: no tokens, shares or rewards, and no refunds.</p>
+      <p className="support-fine">Gifts only: no tokens, shares, rewards or refunds.</p>
     </div>
   );
 }

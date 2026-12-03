@@ -1,8 +1,5 @@
 /* Donation card and copy, shared by the landing page and the app's Donate dialog. */
 .support-copy > p { color: var(--ink-2); font-size: 18px; margin: 16px 0 0; max-width: 52ch; }
-.support-uses { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.support-uses li { padding-left: 18px; position: relative; color: var(--ink); font-size: 16px; }
-.support-uses li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 .support-copy > .support-fine { font-size: 14px; color: var(--muted); }
 .support-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
 .support-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
@@ -38,8 +35,6 @@
 .donate-close { position: absolute; top: 14px; right: 14px; }
 .donate-sheet .support-copy h2 { font-size: 28px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 800; font-variation-settings: "wdth" 118; padding-right: 44px; margin: 0; }
 .donate-sheet .support-copy > p { font-size: 16px; margin-top: 10px; }
-.donate-sheet .support-uses { margin-top: 14px; }
-.donate-sheet .support-uses li { font-size: 15px; }
 @media (max-width: 520px) {
   .donate-btn { padding: 0 10px; }
   .donate-dialog { max-width: calc(100vw - 16px); }
