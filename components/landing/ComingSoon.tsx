@@ -42,10 +42,9 @@ export default function ComingSoon() {
         <span className="soon-pill">Coming soon</span>
         <h2>Cash in, cash out</h2>
         <p>
-          Soon you&rsquo;ll fund your wallet by bank transfer or card in naira, dollars, euros, pounds and many other currencies, and cash out to your bank
-          account, without leaving {name}. Same tickets, same rule: nothing moves until you approve it.
+          Buy crypto with naira, dollars, euros or pounds, and cash out to your bank, right inside {name}. Nothing moves until you approve it.
         </p>
-        <p className="soon-fine">Until then, add funds from your wallet&rsquo;s Buy button or an exchange. The app shows you how.</p>
+        <p className="soon-fine">Until then, use your wallet&rsquo;s Buy button or an exchange.</p>
       </div>
       <div className="soon-tickets" data-reveal data-stagger>
         <div className="soon-float">

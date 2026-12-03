@@ -67,14 +67,14 @@ export default function Landing() {
               </span>
             </h1>
             <p className="hero-sub">
-              {name} is an AI agent for Solana DeFi. Ask for a swap, a stake, a loan or a recurring buy, and it does the legwork: finds the best route, checks the token and simulates the trade. You get a ticket you can read, and nothing moves until you approve it in your own wallet.
+              {name} is an AI agent for Solana DeFi. Ask to swap, stake, borrow or buy on repeat. It checks and simulates every trade, and nothing moves until you approve it in your wallet.
             </p>
             <HeroPrompt />
             <p className="hero-live">
               <span className="live-dot" aria-hidden="true" />
               Live on Solana mainnet
             </p>
-            <p className="hero-note">No wallet needed to ask. Connect Phantom, Solflare, Jupiter, Backpack or another Solana wallet when you want to act. {name} never holds your keys.</p>
+            <p className="hero-note">No wallet needed to ask. Connect one when you&rsquo;re ready to act. We never hold your keys.</p>
             <p className="hero-support">
               {name} is free and open source. <a href="#support">Help fund the project</a>
             </p>
